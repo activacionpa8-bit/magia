@@ -69,5 +69,5 @@ setInterval(()=>magia(innerWidth*Math.random(),innerHeight*Math.random()*.6,18,2
 if(k){app.insertAdjacentHTML('beforeend','<label for="t">Tu carta para Papá Noel</label><textarea id="t" maxlength="2000" placeholder="Querido Papá Noel..."></textarea><p id="g" role="status"></p>');
 const t=document.getElementById('t'),g=document.getElementById('g'),key='carta-'+q;
 try{t.value=localStorage.getItem(key)||''}catch(e){}
-t.oninput=()=>{try{localStorage.setItem(key,t.value);g.textContent='Carta guardada ✓'}catch(e){g.textContent='No se ha podido guardar en este navegador'}}}
+t.oninput=()=>{try{localStorage.setItem(key,t.value);g.textContent=''}catch(e){g.textContent='No se ha podido guardar en este navegador'}}}
 </script></body></html>
