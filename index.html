@@ -15,7 +15,23 @@ p{margin:16px 0}
 button{font:800 1.05rem Nunito,sans-serif;background:#ffd76a;color:#3a2414;border:0;border-radius:40px;padding:14px 26px;cursor:pointer}
 .n{position:fixed;top:-20px;pointer-events:none;animation:c linear infinite}
 @keyframes c{to{transform:translate(30px,110vh)}}
-@media(prefers-reduced-motion:reduce){*{animation:none!important}.n{display:none}}
+.fx{position:fixed;pointer-events:none;z-index:2;animation:pf 1.1s ease-out forwards}
+@keyframes pf{to{transform:translate(var(--x),var(--y)) scale(.2) rotate(200deg);opacity:0}}
+.st{position:fixed;width:3px;height:3px;border-radius:50%;background:#fff;animation:tw 2.4s ease-in-out infinite;pointer-events:none}
+@keyframes tw{50%{opacity:.1}}
+.trineo{position:fixed;top:7vh;left:0;white-space:nowrap;font-size:1.8rem;pointer-events:none;transform:translateX(-260px);animation:vu 11s linear infinite}
+.trineo span{display:inline-block;transform:scaleX(-1)}
+@keyframes vu{0%{transform:translate(-260px,30px)}50%{transform:translate(50vw,-10px)}100%{transform:translate(110vw,20px)}}
+.carta{animation:ab .9s cubic-bezier(.2,1.4,.4,1);box-shadow:0 0 40px #ffd76aaa}
+@keyframes ab{from{transform:scale(.1) rotate(-25deg);opacity:0}}
+button{animation:br 1.6s ease-in-out infinite}
+@keyframes br{50%{box-shadow:0 0 30px 8px #ffd76a99;transform:scale(1.06)}}
+.elfo text{animation:tw 1.2s infinite}
+.sube{position:fixed;bottom:-60px;pointer-events:none;animation:su linear infinite}
+@keyframes su{to{transform:translate(25px,-115vh) rotate(360deg)}}
+.nom{display:block;font-size:1.6em;background:linear-gradient(90deg,#ffd76a,#ff8fb1,#8fe3ff,#ffd76a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ar 4s linear infinite}
+@keyframes ar{to{background-position:300%}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.n,.fx,.trineo,.sube{display:none}}
 </style></head><body><main id="app"></main>
 <script>
 const D=["reUaq28iO/FtrxLCUa3dYsjDy8ldoxACOEuIoPceiFmbG/7ALHDDr4kxygd4/KmHTRiPs5OrCUnHA6awQWovmwO6YFaoTyvofl5wH1B3oF8j5e7JYws2DGKdL0rHbIVKlF06UCN9M+QroGeo0hqke18otGUXsS0dsbP21IRUIz3qzk6wJaF86uh4aZO5E/XXQ3g2WZ3Qws6HS1/B7KGyI6YjXO99nu5D696aO0Gs3qhwoGJQ+AMnSx489kH9Pw4U6bNWnVkMUKM=", "r2N/rGIyqJsFCjXbi1UN67HO2KSbiMfJBgk0RS99s7skcAguyM4LQZN6FL25frktkRpGWaFSLc++mVaxEYXYjzRirgSZ1w/Z1EZDmjseK8REQtrHdJ487ARDjbNdySeQbLDvE8Qj6jDy/r8ZP4Z+YBBDVfsc1/Y5L4dWmXyhPU28/djAaSf3OUzpgXIqLvpT/gAxE9HrGLcSFGbYJTz+tmS/mtnE2TO89TnB+FlK49VK5HjZihrTuM0=", "PgZvxWlop2Jds+PWR3nXpz4PkXpSsOyAyfAC9sJhCERjqUu+zi6IXHbJssFWavEyoAZDLiNtcJpHGW2KrRkZhaXlNw0Qy3iOAZxmzzQBkqJTsSbPHlyqTaYqov8a9v6CvBZerK3U1G7nfR94Xz6TacBSd2VhV6qRBRL6TYPVw4nrahPHy8GDOcHtm2mmhOPa4T2tnfvgKf8WTMw61UxLp7eHV+imZcCb9nGGyPo0Hi2y1P+YBvny4R5yGA==", "6KKUf7WhwFrqAWDZOyRIW/Dw+mIPQOzm27z2WWJ4dDQ/U+WYKvX7rzMYpDJcKLvfNoevLN7HFGt/gjjTaKV3N4dBvWWWMgrSpdqjTdRyIKLCV3oq6hvzAigcufkcGtuWHHmIQuKfh4hL2bgt9ImeaNgn3pWp1aaajJyzenPhOjAygf4gTLNCPX93frF+jWeBR294DtbcjY6XVOaAyvRK4qD+A1eP5qNo1/Bqfdnv"];
@@ -36,9 +52,17 @@ const elfo=`<svg class="elfo" viewBox="0 0 260 150" role="img" aria-label="Un el
 const q=new URLSearchParams(location.search).get('m'),k=q&&abrir(q),app=document.getElementById('app');
 if(!k){app.innerHTML=`<h1>¡Ay! Un elfo se ha caído</h1>${elfo}<p>Se tropezó repartiendo cartas y ha perdido la tuya.</p><p>Pide a un adulto tu <b>enlace mágico</b> para encontrarla.</p>`}
 else{document.body.style.setProperty('--c',k.c);const a=k.g;
-app.innerHTML=`<div class="big">🎅</div><h1>¡Jo, jo, jo, ${k.n}!</h1><p>Te estaba esperando en el Polo Norte.</p><button id="b">Abrir mi carta ${k.i}</button><div id="x"></div><p id="d"></p>`;
-document.getElementById('b').onclick=e=>{e.target.remove();document.getElementById('x').innerHTML=`<div class="carta"><p>Querid${a} ${k.n}:</p><p>${k.m}</p><p>Estás en mi lista de niñ${a}s buen${a}s ⭐</p><p>Tu reno amigo es ${k.r}</p><p>Acuéstate pronto en Nochebuena.<br><b>Papá Noel</b> 🎄</p></div>`};
+app.innerHTML=`<div class="big">🎅</div><h1>¡Jo, jo, jo! <span class="nom">${k.n}</span></h1><p>Te estaba esperando en el Polo Norte.</p><button id="b">Abrir mi carta ${k.i}</button><div id="x"></div><p id="d"></p>`;
+document.getElementById('b').onclick=e=>{e.target.remove();[0,350,700,1050].forEach(t=>setTimeout(()=>magia(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.5),30,320),t));document.getElementById('x').innerHTML=`<div class="carta"><p>Querid${a} ${k.n}:</p><p>${k.m}</p><p>Estás en mi lista de niñ${a}s buen${a}s ⭐</p><p>Tu reno amigo es ${k.r}</p><p>Acuéstate pronto en Nochebuena.<br><b>Papá Noel</b> 🎄</p></div>`};
 const fin=new Date(new Date().getFullYear(),11,25),h=new Date();h.setHours(0,0,0,0);const n=Math.round((fin-h)/864e5);
 document.getElementById('d').textContent=n>0?(n==1?'Falta 1 noche para Navidad':`Faltan ${n} noches para Navidad`):n==0?'¡Feliz Navidad!':''}
 for(let i=0;i<40;i++){const s=document.createElement('span');s.className='n';s.textContent='❄';s.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*16}px;opacity:${.3+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.append(s)}
+function add(c,t,css){const e=document.createElement('span');e.className=c;e.textContent=t;e.style.cssText=css;document.body.append(e);return e}
+for(let i=0;i<60;i++)add('st','',`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:-${Math.random()*3}s`);
+add('trineo','','').innerHTML='✨✨<span>🛷</span><span>🦌</span><span>🦌</span><span>🦌</span>';
+function magia(x,y,n,r){for(let i=0;i<n;i++){const e=add('fx',['✨','⭐','🌟','❄'][i%4],`left:${x}px;top:${y}px;font-size:${10+Math.random()*18}px;--x:${(Math.random()-.5)*r}px;--y:${(Math.random()-.5)*r}px`);setTimeout(()=>e.remove(),1100)}}
+addEventListener('pointerdown',e=>magia(e.clientX,e.clientY,12,180));
+let u=0;addEventListener('pointermove',e=>{if(Date.now()-u>60){u=Date.now();magia(e.clientX,e.clientY,1,60)}});
+if(k){for(let i=0;i<16;i++)add('sube',[k.i,'🎁','✨','🍭'][i%4],`left:${Math.random()*95}vw;font-size:${18+Math.random()*16}px;animation-duration:${7+Math.random()*8}s;animation-delay:${Math.random()*7}s`);
+setInterval(()=>magia(innerWidth*Math.random(),innerHeight*Math.random()*.6,18,220),1800)}
 </script></body></html>
