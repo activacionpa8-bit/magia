@@ -26,7 +26,6 @@ button{font:800 1.05rem Nunito,sans-serif;background:#ffd76a;color:#3a2414;borde
 @keyframes ab{from{transform:scale(.1) rotate(-25deg);opacity:0}}
 button{animation:br 1.6s ease-in-out infinite}
 @keyframes br{50%{box-shadow:0 0 30px 8px #ffd76a99;transform:scale(1.06)}}
-.elfo text{animation:tw 1.2s infinite}
 .sube{position:fixed;bottom:-60px;pointer-events:none;animation:su linear infinite}
 @keyframes su{to{transform:translate(25px,-115vh) rotate(360deg)}}
 .nom{display:block;font-size:1.6em;background:linear-gradient(90deg,#ffd76a,#ff8fb1,#8fe3ff,#ffd76a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ar 4s linear infinite}
@@ -59,7 +58,7 @@ document.getElementById('d').textContent=n>0?(n==1?'Falta 1 noche para Navidad':
 for(let i=0;i<40;i++){const s=document.createElement('span');s.className='n';s.textContent='❄';s.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*16}px;opacity:${.3+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.append(s)}
 function add(c,t,css){const e=document.createElement('span');e.className=c;e.textContent=t;e.style.cssText=css;document.body.append(e);return e}
 for(let i=0;i<60;i++)add('st','',`left:${Math.random()*100}vw;top:${Math.random()*100}vh;animation-delay:-${Math.random()*3}s`);
-add('trineo','','').innerHTML='✨✨<span>🛷</span><span>🦌</span><span>🦌</span><span>🦌</span>';
+if(!k)add('trineo','','').innerHTML='✨✨<span>🛷</span><span>🦌</span><span>🦌</span><span>🦌</span>';
 function magia(x,y,n,r){for(let i=0;i<n;i++){const e=add('fx',['✨','⭐','🌟','❄'][i%4],`left:${x}px;top:${y}px;font-size:${10+Math.random()*18}px;--x:${(Math.random()-.5)*r}px;--y:${(Math.random()-.5)*r}px`);setTimeout(()=>e.remove(),1100)}}
 addEventListener('pointerdown',e=>magia(e.clientX,e.clientY,12,180));
 let u=0;addEventListener('pointermove',e=>{if(Date.now()-u>60){u=Date.now();magia(e.clientX,e.clientY,1,60)}});
