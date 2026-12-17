@@ -30,6 +30,8 @@ button{animation:br 1.6s ease-in-out infinite}
 @keyframes su{to{transform:translate(25px,-115vh) rotate(360deg)}}
 .nom{display:block;font-size:1.6em;background:linear-gradient(90deg,#ffd76a,#ff8fb1,#8fe3ff,#ffd76a);background-size:300%;-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;animation:ar 4s linear infinite}
 @keyframes ar{to{background-position:300%}}
+textarea{width:100%;min-height:180px;font:18px/1.6 Nunito,sans-serif;padding:14px;border-radius:10px;border:3px solid #ffd76a;background:#fff7e3;color:#3a2414;margin:8px 0;resize:vertical}
+label{display:block;margin-top:28px;font:700 1.8rem "Mountains of Christmas",cursive;color:#ffd76a}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.n,.fx,.trineo,.sube{display:none}}
 </style></head><body><main id="app"></main>
 <script>
@@ -64,4 +66,8 @@ addEventListener('pointerdown',e=>magia(e.clientX,e.clientY,12,180));
 let u=0;addEventListener('pointermove',e=>{if(Date.now()-u>60){u=Date.now();magia(e.clientX,e.clientY,1,60)}});
 if(k){for(let i=0;i<16;i++)add('sube',[k.i,'🎁','✨','🍭'][i%4],`left:${Math.random()*95}vw;font-size:${18+Math.random()*16}px;animation-duration:${7+Math.random()*8}s;animation-delay:${Math.random()*7}s`);
 setInterval(()=>magia(innerWidth*Math.random(),innerHeight*Math.random()*.6,18,220),1800)}
+if(k){app.insertAdjacentHTML('beforeend','<label for="t">Tu carta para Papá Noel</label><textarea id="t" maxlength="2000" placeholder="Querido Papá Noel..."></textarea><p id="g" role="status"></p>');
+const t=document.getElementById('t'),g=document.getElementById('g'),key='carta-'+q;
+try{t.value=localStorage.getItem(key)||''}catch(e){}
+t.oninput=()=>{try{localStorage.setItem(key,t.value);g.textContent='Carta guardada ✓'}catch(e){g.textContent='No se ha podido guardar en este navegador'}}}
 </script></body></html>
