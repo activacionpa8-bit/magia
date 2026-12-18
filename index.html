@@ -56,6 +56,20 @@ label{display:block;margin-top:28px;font:700 1.8rem "Mountains of Christmas",cur
 .tm button:active{transform:translateY(3px);box-shadow:none}
 .dial{position:relative;width:84px;height:84px;border-radius:50%;background:#120a05;border:4px solid #c9a35c;box-shadow:inset 0 0 12px #000}
 .nd{position:absolute;left:calc(50% - 1.5px);bottom:50%;width:3px;height:34px;background:#ff5a36;transform-origin:bottom center;transform:rotate(-120deg);transition:transform .8s cubic-bezier(.3,1.5,.5,1)}
+.mus{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));right:10px;z-index:40;width:48px;height:48px;border-radius:50%;padding:0;font-size:1.4rem;animation:none}
+.sor{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:26px 0}
+.fx{z-index:80}
+.carta p:last-child{font:800 1.3rem Nunito,sans-serif}
+.jg{position:fixed;inset:0;z-index:60;background:linear-gradient(#0b1a3a,#14507a);overflow:hidden;touch-action:none;color:#fff7e3}
+.jg button{animation:none}
+.hud{position:absolute;top:0;left:0;right:0;height:64px;display:flex;justify-content:space-between;align-items:center;padding:0 14px;font:800 1.4rem Nunito,sans-serif}
+#cp{position:absolute;top:64px;bottom:0;left:0;right:0}
+.it{position:absolute;top:0;font-size:46px;padding:4px;user-select:none;touch-action:manipulation;cursor:pointer}
+#fn{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+.fin{pointer-events:auto;background:#fff7e3;color:#3a2414;border:6px double #b3202e;border-radius:10px;padding:22px;max-width:320px}
+.fin h3{font:700 2rem "Mountains of Christmas",cursive;color:#b3202e}
+.dp{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:14px;touch-action:auto}
+.dp canvas{width:100%;max-width:520px;height:auto;border-radius:6px;box-shadow:0 0 40px #ffd76a88}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}.n,.fx,.trineo,.sube{display:none}}
 </style></head><body><main id="app"></main>
 <script>onerror=function(m,u,l){var d=document.createElement('pre');d.style.cssText='background:#300;color:#fff;font-size:12px;padding:8px;white-space:pre-wrap;text-align:left';d.textContent='Error: '+m+' (linea '+l+')';document.body.appendChild(d)}</script>
@@ -81,7 +95,7 @@ const q=new URLSearchParams(location.search).get('m'),k=q&&abrir(q),app=document
 if(!k){app.innerHTML=`<h1>¡Ay! Un elfo se ha caído</h1>${elfo}<p>Se tropezó repartiendo cartas y ha perdido la tuya.</p><p>Pide a un adulto tu <b>enlace mágico</b> para encontrarla.</p>`}
 else{document.body.style.setProperty('--c',k.c);const a=k.g;
 app.innerHTML=`<div class="big">🎅</div><h1>¡Jo, jo, jo! <span class="nom">${k.n}</span></h1><p>Te estaba esperando en el Polo Norte.</p><button id="b">Abrir mi carta ${k.i}</button><div id="x"></div><p id="d"></p>`;
-document.getElementById('b').onclick=e=>{e.target.remove();[0,350,700,1050].forEach(t=>setTimeout(()=>magia(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.5),30,320),t));document.getElementById('x').innerHTML=`<div class="carta"><p>Querid${a} ${k.n}:</p><p>${k.m}</p><p>Estás en mi lista de niñ${a}s buen${a}s ⭐</p><p>Tu reno amigo es ${k.r}</p><p>Acuéstate pronto en Nochebuena.<br><b>Papá Noel</b> 🎄</p></div>`};
+document.getElementById('b').onclick=e=>{e.target.remove();[0,350,700,1050].forEach(t=>setTimeout(()=>magia(innerWidth*(.2+Math.random()*.6),innerHeight*(.2+Math.random()*.5),30,320),t));document.getElementById('x').innerHTML=`<div class="carta"><p>Querid${a} ${k.n}:</p><p>${k.m}</p><p>Estás en mi lista de niñ${a}s buen${a}s ⭐</p><p>Tu reno amigo es ${k.r}</p><p>Acuéstate pronto en Nochebuena.</p><p>Papá Noel 🎄</p></div>`};
 const fin=new Date(new Date().getFullYear(),11,25),h=new Date();h.setHours(0,0,0,0);const n=Math.round((fin-h)/864e5);
 document.getElementById('d').textContent=n>0?(n==1?'Falta 1 noche para Navidad':`Faltan ${n} noches para Navidad`):n==0?'¡Feliz Navidad!':''}
 for(let i=0;i<40;i++){const s=document.createElement('span');s.className='n';s.textContent='❄';s.style.cssText=`left:${Math.random()*100}vw;font-size:${8+Math.random()*16}px;opacity:${.3+Math.random()*.6};animation-duration:${6+Math.random()*9}s;animation-delay:-${Math.random()*12}s`;document.body.append(s)}
@@ -106,6 +120,46 @@ $('pv').onclick=()=>{parar();ir(i-1)};$('nx').onclick=()=>{parar();ir(i+1)};
 let x0=0;$('vs').addEventListener('touchstart',e=>x0=e.touches[0].clientX,{passive:true});
 $('vs').addEventListener('touchend',e=>{const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40){parar();ir(i+(d<0?1:-1))}});
 ir(0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)auto=setInterval(()=>ir(i+1),6000)}
+if(k){
+app.insertAdjacentHTML('beforeend','<div class="sor"><button id="bj">🎮 Atrapar regalos</button><button id="bd">🏅 Mi diploma</button></div>');
+document.body.insertAdjacentHTML('beforeend','<button class="mus" id="mu" aria-label="Música">🎵</button>');
+const M={C:261.63,D:293.66,E:329.63,F:349.23,G:392},S=[['E',1],['E',1],['E',2],['E',1],['E',1],['E',2],['E',1],['G',1],['C',1.5],['D',.5],['E',4],['F',1],['F',1],['F',1.5],['F',.5],['F',1],['E',1],['E',1],['E',.5],['E',.5],['G',1],['G',1],['F',1],['D',1],['C',4]];
+let ac,mg,son=false,tm;
+function nota(f,t,d){const o=ac.createOscillator(),p=ac.createOscillator(),g=ac.createGain();o.type='triangle';p.type='sine';o.frequency.value=f;p.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);p.connect(g);g.connect(mg);o.start(t);p.start(t);o.stop(t+d+.05);p.stop(t+d+.05)}
+function toca(){if(!son)return;let t=ac.currentTime+.05;for(const [n,d] of S){nota(M[n],t,d*.31);t+=d*.34}tm=setTimeout(toca,(t-ac.currentTime-.1)*1000)}
+document.getElementById('mu').onclick=e=>{if(!son){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();mg=ac.createGain();mg.gain.value=.9;mg.connect(ac.destination);son=true;toca();e.target.textContent='🔇'}catch(x){}}
+else{son=false;clearTimeout(tm);mg.gain.setTargetAtTime(0,ac.currentTime,.03);e.target.textContent='🎵'}};
+document.getElementById('b').addEventListener('click',()=>setTimeout(()=>{const ps=[...document.querySelectorAll('#x .carta p')];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const t=ps.map(p=>Array.from(p.textContent));ps.forEach(p=>p.textContent='');let a=0,c=0;
+(function paso(){if(a>=ps.length)return;ps[a].textContent=t[a].slice(0,++c).join('');if(c>=t[a].length){a++;c=0;setTimeout(paso,350)}else setTimeout(paso,32)})()},0));
+function abre(){const o=document.createElement('div');o.className='jg';document.body.append(o);document.body.style.overflow='hidden';return o}
+function cierra(o){o.remove();document.body.style.overflow=''}
+document.getElementById('bd').onclick=()=>{const o=abre();o.innerHTML='<div class="dp"><canvas width="1000" height="700"></canvas><div><button id="gd">Guardar diploma</button> <button id="cd">Cerrar</button></div></div>';
+const c=o.querySelector('canvas'),u=c.getContext('2d');
+const dib=()=>{u.fillStyle='#fff7e3';u.fillRect(0,0,1000,700);u.strokeStyle='#b3202e';u.lineWidth=14;u.strokeRect(24,24,952,652);u.strokeStyle='#c9a35c';u.lineWidth=5;u.strokeRect(46,46,908,608);u.textAlign='center';
+u.fillStyle='#b3202e';u.font='700 64px "Mountains of Christmas",cursive';u.fillText('Diploma de niñ'+k.g+' buen'+k.g,500,150);
+u.fillStyle='#3a2414';u.font='30px Nunito,sans-serif';u.fillText('Papá Noel certifica que',500,235);
+u.fillStyle=k.c;u.font='700 120px "Mountains of Christmas",cursive';u.fillText(k.n,500,370);
+u.fillStyle='#3a2414';u.font='30px Nunito,sans-serif';u.fillText('ha sido muy buen'+k.g+' este año y se merece',500,445);u.fillText('una Navidad llena de magia.',500,487);
+u.font='48px serif';u.fillText('⭐ ⭐ ⭐',500,575);u.font='700 34px "Mountains of Christmas",cursive';u.fillText('Papá Noel · Polo Norte · '+new Date().getFullYear(),500,630)};
+Promise.all([document.fonts.load('700 64px "Mountains of Christmas"'),document.fonts.load('30px Nunito')]).then(dib,dib);dib();
+o.querySelector('#cd').onclick=()=>cierra(o);
+o.querySelector('#gd').onclick=()=>c.toBlob(b=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='diploma-'+k.n+'.png';document.body.append(a);a.click();a.remove()})};
+document.getElementById('bj').onclick=()=>{const ov=abre();ov.innerHTML='<div class="hud"><b id="pt">🎁 0</b><b id="tp">⏱ 30</b><button id="cj" aria-label="Cerrar">✕</button></div><div id="cp"></div><div id="fn"></div>';
+const cp=ov.querySelector('#cp'),pt=ov.querySelector('#pt'),tp=ov.querySelector('#tp'),fn=ov.querySelector('#fn'),key='record-'+q;
+let pts=0,t=30,its=[],vivo=true,last=performance.now(),sp=0,rec=0,raf;try{rec=+localStorage.getItem(key)||0}catch(e){}
+ov.querySelector('#cj').onclick=()=>{vivo=false;cancelAnimationFrame(raf);cierra(ov)};
+function nuevo(){const r=Math.random(),ico=r<.15?'⭐':r<.6?'🎁':r<.8?'🍭':k.i,v=ico=='⭐'?3:1,e=document.createElement('span');e.className='it';e.textContent=ico;
+const o={e,y:-60,vy:110+Math.random()*120+(30-t)*4};e.style.left=Math.random()*(cp.clientWidth-60)+'px';e.style.transform='translateY(-60px)';
+e.addEventListener('pointerdown',ev=>{ev.stopPropagation();if(o.h)return;o.h=1;pts+=v;pt.textContent='🎁 '+pts;const b=e.getBoundingClientRect();magia(b.left+28,b.top+28,8,120);e.remove();its=its.filter(z=>z!==o)});cp.append(e);its.push(o)}
+function fin(){vivo=false;its.forEach(o=>o.e.remove());its=[];let nr=rec?'<p>Tu récord: '+rec+'</p>':'';if(pts>rec){nr='<p>🏆 ¡Nuevo récord!</p>';try{localStorage.setItem(key,pts)}catch(e){}}rec=Math.max(rec,pts);
+fn.innerHTML='<div class="fin"><h3>¡Has atrapado '+pts+' regalos!</h3>'+nr+'<button id="ot">Jugar otra vez</button></div>';
+fn.querySelector('#ot').onclick=()=>{fn.innerHTML='';pts=0;t=30;sp=0;vivo=true;last=performance.now();pt.textContent='🎁 0';raf=requestAnimationFrame(bucle)};magia(innerWidth/2,innerHeight/2,30,400)}
+function bucle(now){if(!vivo)return;const dt=Math.min((now-last)/1000,.05);last=now;t-=dt;sp-=dt;tp.textContent='⏱ '+Math.max(0,Math.ceil(t));
+if(sp<=0){nuevo();sp=Math.max(.35,.75-(30-t)*.01)}
+const h=cp.clientHeight;for(const o of its.slice()){o.y+=o.vy*dt;o.e.style.transform='translateY('+o.y+'px)';if(o.y>h){o.e.remove();its=its.filter(z=>z!==o)}}
+if(t<=0)return fin();raf=requestAnimationFrame(bucle)}
+raf=requestAnimationFrame(bucle)}}
 if(k){app.insertAdjacentHTML('beforeend','<label for="t">Tu carta para Papá Noel</label><textarea id="t" maxlength="2000" placeholder="Querido Papá Noel..."></textarea><p id="g" role="status"></p>');
 const t=document.getElementById('t'),g=document.getElementById('g'),key='carta-'+q;
 try{t.value=localStorage.getItem(key)||''}catch(e){}
