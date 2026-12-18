@@ -127,8 +127,12 @@ const M={C:261.63,D:293.66,E:329.63,F:349.23,G:392},S=[['E',1],['E',1],['E',2],[
 let ac,mg,son=false,tm;
 function nota(f,t,d){const o=ac.createOscillator(),p=ac.createOscillator(),g=ac.createGain();o.type='triangle';p.type='sine';o.frequency.value=f;p.frequency.value=f*2;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.12,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+d);o.connect(g);p.connect(g);g.connect(mg);o.start(t);p.start(t);o.stop(t+d+.05);p.stop(t+d+.05)}
 function toca(){if(!son)return;let t=ac.currentTime+.05;for(const [n,d] of S){nota(M[n],t,d*.31);t+=d*.34}tm=setTimeout(toca,(t-ac.currentTime-.1)*1000)}
-document.getElementById('mu').onclick=e=>{if(!son){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();mg=ac.createGain();mg.gain.value=.9;mg.connect(ac.destination);son=true;toca();e.target.textContent='🔇'}catch(x){}}
-else{son=false;clearTimeout(tm);mg.gain.setTargetAtTime(0,ac.currentTime,.03);e.target.textContent='🎵'}};
+const mu=document.getElementById('mu');let usr=0;
+function ini(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();ac.resume();mg=ac.createGain();mg.gain.value=.9;mg.connect(ac.destination);son=true;toca();mu.textContent='🔇'}catch(x){}}
+function para(){son=false;clearTimeout(tm);mg.gain.setTargetAtTime(0,ac.currentTime,.03);mu.textContent='🎵'}
+mu.onclick=()=>{usr=1;son?para():ini()};
+const EV=['pointerup','touchend','click','keydown'],prim=e=>{if(usr||e.target===mu)return;ini();EV.forEach(v=>removeEventListener(v,prim,true))};
+EV.forEach(v=>addEventListener(v,prim,true));
 document.getElementById('b').addEventListener('click',()=>setTimeout(()=>{const ps=[...document.querySelectorAll('#x .carta p')];if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
 const t=ps.map(p=>Array.from(p.textContent));ps.forEach(p=>p.textContent='');let a=0,c=0;
 (function paso(){if(a>=ps.length)return;ps[a].textContent=t[a].slice(0,++c).join('');if(c>=t[a].length){a++;c=0;setTimeout(paso,350)}else setTimeout(paso,32)})()},0));
